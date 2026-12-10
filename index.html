@@ -180,7 +180,7 @@ function questionIntent(analysis){
  const q=analysis.question,t=analysis.type;
  if(t==='relationship'){
   if(/复合|前任|挽回|重新在一起/.test(q))return 'reconcile';
-  if(/脱单|桃花|遇到.{0,6}(对象|喜欢|爱)|单身/.test(q))return 'dating';
+  if(/脱单|桃花|遇到.{0,6}(对象|喜欢|爱)|单身|姻缘|另一半/.test(q)||(/未来.{0,6}(恋爱|感情|爱情)|感情运|恋爱机会|新的恋情/.test(q)&&!/伴侣|男友|女友|男朋友|女朋友|老公|老婆|我们|这段关系/.test(q)))return 'dating';
   if(/爱我|喜欢我|喜欢他|喜欢她|他的想法|她的想法|他怎么想|她怎么想|对我.{0,4}(感觉|感情)/.test(q))return 'feelings';
   if(/联系|回复|回消息|冷淡|冷战|忽冷忽热|疏远/.test(q))return 'contact';
   return 'relationship';
@@ -364,7 +364,7 @@ const positions={
  signal:{name:'互动中的信号',hint:'需要在现实里核实的相处模式',role:'signal'}
 };
 const rules=[
- ['relationship','关系与感情',/恋爱|感情|爱情|喜欢|暧昧|复合|分手|前任|男友|女友|男朋友|女朋友|伴侣|(?:他|她).{0,4}(?:爱我|喜欢我|想法|联系|回来|回头)|冷战|回消息|不回复|异地|婚姻|结婚|离婚|脱单|桃花|单身/],
+ ['relationship','关系与感情',/恋爱|感情|爱情|喜欢|暧昧|复合|分手|前任|男友|女友|男朋友|女朋友|伴侣|(?:他|她).{0,4}(?:爱我|喜欢我|想法|联系|回来|回头)|冷战|回消息|不回复|异地|婚姻|结婚|离婚|脱单|桃花|单身|姻缘|另一半/],
  ['work','工作与方向',/工作|事业|职场|同事|老板|领导|公司|辞职|离职|跳槽|转行|创业|升职|项目|offer|面试|客户|业务|副业/i],
  ['study','学习与成长',/学习|学业|考研|考试|高考|学校|专业|毕业|成绩|复习|读研|留学|课程/],
  ['family','家庭与相处',/父母|妈妈|爸爸|母亲|父亲|家人|家庭|孩子|亲戚|婆婆|亲子/],
@@ -457,11 +457,36 @@ const presentScenes={
  care:['需要让学习处在能持续吸收与恢复的状态，照顾精力本身也是准备的一部分','重视工作能否支持有质量的生活，投入需要与恢复、协助一起安排','重视被照顾与照顾对方的体验，希望关心真正体现在日常，而不只停留在口头'],
  balance:['正在寻找学习、练习与恢复之间可持续的比例，希望不同任务不再互相挤压','需要在不同任务与资源之间找到可持续的比例，让每一份承诺都有实际余地','希望彼此的投入与生活节奏可以协调，亲近能够和各自的需要同时存在']
 };
+const datingContexts={
+ begin:['对新关系有好奇与期待，机会需要通过认识、交流和相处才有可能从想象变成现实','选择一个自己愿意参加的活动，给认识新的人留出一次自然接触的机会'],
+ act:['想把恋爱从愿望变成实际经历，主动参与生活比一直等待一个完美时机更能打开接触面','在安全舒适的范围内主动认识或约见一个有兴趣了解的人，先完成一次真实交流'],
+ check:['在想象未来对象时容易提前填补未知部分，吸引力与相处是否可靠仍需要分别判断','认识新人时，把已经观察到的行为与自己期待的特质分开记录'],
+ observe:['对未来感情有很多未知，容易把尚未出现的结果放进心里反复推演','暂时放下对具体时间与对象的猜测，留意实际接触中让自己舒服或不舒服的行为'],
+ care:['期待温柔与被理解的相处，也需要让自己的日常有足够精力接纳新的人','安排一段让自己恢复精神的日常活动，在有余力时再增加社交接触'],
+ boundary:['需要在迎接新关系的同时保留自己的生活与界限，不能用不断迎合来换取被选择','先明确两条相处底线，认识新人时观察对方是否尊重'],
+ structure:['在意未来关系能否稳定，稳定需要从约定、节奏与责任这些日常细节逐渐形成','在认识阶段把可以投入的时间和相处期待说清楚，不提前作过重承诺'],
+ learn:['正在理解怎样的相处适合自己，恋爱经验的价值在于识别需要，而不是给自己打分','回顾一次让自己舒服的交流，找出其中值得在未来相处中保留的表达方式'],
+ values:['希望遇到合适的人，合适首先涉及生活方式和重要需要能否相容','列出两项最重视的相处品质，用实际行为了解新人是否与之相符'],
+ connect:['对双向的理解与回应有期待，未来关系的基础在于两个人都愿意参与了解','从一次平等的对话开始，既表达自己，也给对方讲清想法的空间'],
+ steady:['期待关系能够慢慢稳定下来，这需要让了解经过时间，而不是凭一次心动决定全部','用自己能够持续的节奏认识新人，观察多次接触中的一致性'],
+ rest:['需要给心绪与日常留出恢复空间，急着获得一个恋爱结果会让接触变得有压力','先为生活安排一段不以脱单为目标的时间，再按自己的精力恢复社交'],
+ reflect:['正在重新理解对亲密关系的期待，过去形成的习惯会影响怎样迎接新的人','梳理自己在相处中最在意的需要，区分当前需要与过去留下的担心'],
+ change:['对未来的期待需要新的生活接触方式支撑，原有习惯未必能带来新的认识机会','调整一种固定的生活或社交习惯，让认识不同的人成为现实中可以发生的事'],
+ truth:['希望未来的感情清楚坦诚，这要求愿望与实际观察保持一致','认识新人时直接而温和地表达一个重要期待，留意对方实际怎样回应'],
+ release:['需要为旧期待或过去的经历留出收尾空间，才有余力看见新的人本来的样子','整理一个仍牵动自己的旧期待，决定哪些保留，哪些不再要求未来的人替过去补偿'],
+ balance:['需要让恋爱期待与自己的生活保持比例，亲密不应让其他重要需要全部让位','为社交和自己的日常分别留出时间，不因一次心动就打乱全部安排'],
+ clarity:['有更自然地展示自己的空间，未来的连接更适合从坦诚与共同兴趣生长','参加一次自己真正喜欢的活动，用真实兴趣开始交流，不急着扮演理想对象'],
+ complete:['正在为新的生活阶段整理空间，过去经历需要被理解与安放','为一件未完成的个人安排收尾，让新接触有能够进入生活的余地'],
+ plan:['对未来相处有所期待，需要让时间、生活圈和实际接触与愿望连起来','确定一个愿意投入的认识渠道，给自己一个可持续的参与安排'],
+ conflict:['对关系的期待中存在需要协调的不同标准，接触新人时容易先进入评判或防备','遇到不同意见时，先了解具体理由，再判断是否涉及真正无法接受的价值差异']
+};
 function cardReading(draw,position,analysis){
- const card=cards[draw.id],meaning=draw.reversed?card.rev:card.up,base=themes[meaning.theme],specific=contexts[meaning.theme]?.[analysis.type],t=specific?[base[0],...specific]:base,area=areas[analysis.type];
+ const card=cards[draw.id],meaning=draw.reversed?card.rev:card.up,base=themes[meaning.theme],specific=contexts[meaning.theme]?.[analysis.type],t=specific?[base[0],...specific]:[...base];
+ const dating=questionIntent(analysis)==='dating',area=dating?{label:'未来的新关系',example:'从实际相处了解彼此。',action:'看真实交流是否舒服、双向，并尊重自己的生活节奏。'}:areas[analysis.type];
  const role=position.role,orientation=draw.reversed?'逆位':'正位';
  const domainIndex=['study','work','relationship'].indexOf(analysis.type);
  if(!draw.reversed&&domainIndex>=0&&role!=='block'&&presentScenes[meaning.theme]&&![40,52,68].includes(card.id))t[1]=presentScenes[meaning.theme][domainIndex];
+ if(dating){t[1]=datingContexts[meaning.theme][0];t[2]=datingContexts[meaning.theme][1];}
  const scene=t[1].replace(/^可能/,'');
  const frame=`${card.name}（${orientation}）的重点是“${meaning.keys}”。`;
  let application=`${frame}在“${position.name}”，它描述的是当前最需要理解的状态。${meaning.text}结合${area.label}，这组象征对应的生活情境是：你${scene}。这说明问题的关键已经落到“${t[0]}”，后面的阻碍位会进一步解释它为什么难以实现。`;

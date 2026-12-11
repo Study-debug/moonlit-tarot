@@ -24,6 +24,8 @@
 
 ## 静态部署
 
-`index.html` 内嵌图片、字体、样式与脚本；GitHub Pages 从 `main` 分支根目录发布，`.nojekyll` 保持纯静态托管。`THIRD_PARTY_NOTICES.txt` 提供字体许可。
+`index.html` 内嵌字体、样式与兼容脚本；`tarot-card-*.jpg` 保留完整原版牌面，按需从本站加载，打开首页不再下载整副牌。`card-sources.json` 记录图像来源。GitHub Pages 从 `main` 分支根目录发布，`.nojekyll` 保持纯静态托管，`THIRD_PARTY_NOTICES.txt` 提供字体许可。
+
+首页约 225 KB，连同首页三张图片约 515 KB（未压缩）。开始按钮会在游戏准备好后开放；加载未完成时显示提示并保留输入，表单不会自行提交、刷新回首页。问题、解读和追问不上传。
 
 牌面采用 Pamela Colman Smith 绘制的 1909/1910 原版 Rider–Waite–Smith 牌，来源为 Wikimedia Commons。逐张来源内嵌于游戏的「牌面与解读来源」。中文牌义为常见现代韦特解释的重新组织，流派之间可能存在差异。
